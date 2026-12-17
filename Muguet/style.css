@@ -44,11 +44,12 @@ h1 { font: italic 900 clamp(4rem,7.3vw,6.7rem)/1.03 "Helvetica Neue", Helvetica,
 .mark i { width: 2px; height: 38%; border-radius: 2px; background: currentColor; }
 .mark i:nth-child(even) { height: 70%; }
 .mark i:nth-child(3) { height: 100%; }
-.results-band { background: #10202e; border-block: 1px solid #243a4a; }
+.results-band { overflow: clip; background: #10202e; border-block: 1px solid #243a4a; }
 .hero-result { display: grid; grid-template-columns: 1fr 1.4fr; gap: 3rem; align-items: center; padding-block: 1.25rem; }
 .award { display: flex; align-items: center; gap: 1.5rem; }
-.award-place { display: inline-flex; align-items: flex-start; font: italic 800 clamp(4.6rem,7vw,6.5rem)/1 Arial, sans-serif; color: #dbe9ee; letter-spacing: -.065em; background: linear-gradient(155deg,#fff 20%,#bbcde3 50%,#75e9cf 91%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-.award-place sup { font-size: .34em; line-height: 1.6; margin-left: .12em; letter-spacing: -.05em; }
+.award-place { flex: none; display: inline-flex; align-items: flex-start; font: italic 800 clamp(4.6rem,7vw,6.5rem)/1 Arial, sans-serif; color: #dbe9ee; }
+.award-place span { padding: 0 .08em 0 .04em; background: linear-gradient(165deg,#fff 14%,#c6d8ed 52%,#77ebd2 92%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.award-place sup { margin: .28em .14em 0 -.12em; font-size: .35em; letter-spacing: -.025em; color: #d6e7f5; }
 .award-copy strong { font-size: 1.12rem; line-height: 1.3; letter-spacing: -.02em; display: block; }
 .award-copy p { font-size: .9rem; color: var(--soft); margin: .3rem 0; }
 .award-copy a { font-size: .86rem; color: var(--mint); }
@@ -58,17 +59,47 @@ h1 { font: italic 900 clamp(4rem,7.3vw,6.7rem)/1.03 "Helvetica Neue", Helvetica,
 .standings small { color: var(--soft); font-size: .84rem; font-weight: 420; }
 .position, .result-score { font-variant-numeric: tabular-nums; }
 .position { text-align: center; color: var(--soft); }
-.runner-up { position: relative; border-radius: .42rem; overflow: hidden; color: var(--mint); background: linear-gradient(105deg,#174443,#12343d); box-shadow: inset 0 0 0 1px #366757; }
+.runner-up { position: relative; border-radius: .42rem; color: var(--mint); background: linear-gradient(105deg,#174443,#12343d); box-shadow: inset 0 0 0 1px #366757; }
 .runner-up .position { border-radius: 50%; background: #ddedf0; color: #173736; font-weight: 800; font-size: .87rem; line-height: 1.7rem; }
 .runner-up div, .runner-up .result-score { font-size: 1.18rem; font-weight: 730; }
 .runner-up small { color: #b2dacd; }
 @media (prefers-reduced-motion: no-preference) {
-  .award-place { animation: place-in .65s cubic-bezier(.16,.9,.25,1.22) both; }
-  .runner-up { animation: rank-in .6s .4s ease-out both; }
-  .runner-up::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(110deg,transparent 30%,#91ffe932 48%,transparent 64%); animation: shine 1.1s .75s ease-in-out both; }
-  @keyframes place-in { from { transform: translateY(.14em) scale(.82); opacity: 0; } }
-  @keyframes rank-in { from { transform: scale(.96); opacity: .5; } }
-  @keyframes shine { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+  .award-place { animation: place-in .66s .22s cubic-bezier(.18,.88,.24,1) backwards; }
+  .runner-up { animation: rank-in .98s .1s both; }
+  .runner-up::before, .runner-up::after { content: ""; position: absolute; pointer-events: none; }
+  .runner-up::before {
+    inset: 0 auto 0 95%; width: min(42vw,32rem);
+    background:
+      linear-gradient(90deg,transparent,#d2fff1,transparent) 0 14% / 68% 1px,
+      linear-gradient(90deg,#8bffe1ab,transparent) 0 28% / 92% 2px,
+      linear-gradient(90deg,#b0fff4,transparent) 0 50% / 100% 1px,
+      linear-gradient(90deg,#60eec5ab,transparent) 0 70% / 82% 3px,
+      linear-gradient(90deg,transparent,#baffed,transparent) 0 87% / 48% 1px;
+    background-repeat: no-repeat; transform-origin: left; animation: wake .8s .1s both;
+  }
+  .runner-up::after {
+    inset: 0; border-radius: inherit;
+    background: linear-gradient(110deg,transparent 36%,#acffeb55 48%,transparent 60%) 125% 0 / 300% 100% no-repeat;
+    animation: gleam .62s .57s ease-out both;
+  }
+  @keyframes rank-in {
+    0% { opacity: 0; transform: translateX(105vw) skewX(-17deg); filter: blur(9px); animation-timing-function: cubic-bezier(.36,.02,.14,1); }
+    17% { opacity: 1; }
+    54% { transform: translateX(-3.4%) skewX(4deg); filter: blur(0); animation-timing-function: ease-out; }
+    75% { transform: translateX(.7%) skewX(-1deg); }
+    100% { transform: none; filter: none; }
+  }
+  @keyframes wake {
+    0%, 10% { opacity: 0; transform: scaleX(.3); }
+    40%, 59% { opacity: .93; transform: scaleX(1); }
+    100% { opacity: 0; transform: scaleX(.04); }
+  }
+  @keyframes place-in {
+    from { opacity: 0; transform: translateX(-1.8em) skewX(-12deg); filter: blur(5px); }
+    63% { opacity: 1; transform: translateX(.08em) scale(1.07); filter: none; }
+    to { transform: none; }
+  }
+  @keyframes gleam { from { background-position: 120% 0; } to { background-position: -20% 0; } }
 }
 .demos { padding-block: 1.4rem 2.6rem; }
 .demo-intro { position: sticky; top: 0; z-index: 2; padding-block: .6rem; background: var(--background); display: flex; justify-content: center; align-items: center; }
@@ -145,7 +176,7 @@ h4 { margin: .24rem 0 .36rem; font-size: clamp(1.18rem,1.65vw,1.42rem); letter-s
   .seek { height: 2.5rem; }
 }
 @media (forced-colors: active) {
-  .award-place { -webkit-text-fill-color: currentColor; }
+  .award-place span { -webkit-text-fill-color: currentColor; }
   .runner-up { outline: 2px solid Highlight; }
   .track audio { display: block; }
   .region { border-color: currentColor; }
@@ -170,4 +201,7 @@ h4 { margin: .24rem 0 .36rem; font-size: clamp(1.18rem,1.65vw,1.42rem); letter-s
   .authors { display: grid; grid-template-columns: repeat(6,auto); justify-content: center; gap: .36rem 1.65rem; }
   .affiliations { max-width: 54rem; }
 }
-.award-place sup { margin-left: .23em; }
+@media (max-width: 410px) {
+  .runner-up small { font-size: .755rem; }
+  .award-place { font-size: 4.15rem; }
+}
