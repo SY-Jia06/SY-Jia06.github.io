@@ -68,7 +68,7 @@ window.addEventListener("hashchange", showCategory);
 showCategory();
 
 function setupExample(example) {
-  const regions = JSON.parse(example.dataset.regions);
+  const globalEdit = example.dataset.scope === "global";
   for (const track of example.querySelectorAll(".track")) {
     let selected = -1;
     function select(index) {
@@ -87,6 +87,7 @@ function setupExample(example) {
     const color = getComputedStyle(track).getPropertyValue("--role").trim();
     const label = audio.getAttribute("aria-label");
     const duration = () => Number(range.max);
+    const regions = globalEdit ? [[0, duration()]] : JSON.parse(example.dataset.regions);
     let frame;
     let pending = null;
 
@@ -116,7 +117,7 @@ function setupExample(example) {
     }
     function checkEnd() {
       const region = regions[selected];
-      if (region && !audio.paused && pending === null && audio.currentTime >= region[1]) {
+      if (!globalEdit && region && !audio.paused && pending === null && audio.currentTime >= region[1]) {
         audio.pause();
         audio.currentTime = region[1];
       }
@@ -161,7 +162,7 @@ function setupExample(example) {
         audio.pause();
         return;
       }
-      if (selected !== -1) {
+      if (!globalEdit && selected !== -1) {
         select(-1);
         seek(0);
       }
@@ -217,6 +218,7 @@ function setupExample(example) {
     });
     range.addEventListener("lostpointercapture", () => { pointer = null; });
     range.addEventListener("pointerleave", () => hoverRegion(-1));
+    if (globalEdit) range.setAttribute("title", "Full-track edit · Tap to play from the start or drag to seek");
     const keys = regions.map((_, i) => String(i + 1));
     range.setAttribute("aria-keyshortcuts", keys.join(" "));
     range.setAttribute("aria-description", "Press " + keys.join(" or ") + " to play a marked passage. Use arrow keys to seek.");
