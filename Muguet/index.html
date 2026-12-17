@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#0c1621">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230c1621'/%3E%3Cpath stroke='%2379e4c7' stroke-width='3' stroke-linecap='round' d='M6 13v6M11 9v14M16 5v22M21 9v14M26 13v6'/%3E%3C/svg%3E">
   <title>Muguet · Precise Audio Editing</title>
-  <link rel="stylesheet" href="style.css?v=9da37167b4">
+  <link rel="stylesheet" href="style.css?v=2b1c4c8d2a">
   <script src="player.js?v=acdd0ea4f7" defer></script>
 </head>
 <body>
@@ -84,10 +84,15 @@
       <div class="demo-intro">
         <h2>Audio demos</h2>
         <nav class="categories" aria-label="Audio categories">
-          <a href="#speech">Speech</a>
-          <a href="#sound">Sound</a>
-          <a href="#music">Music</a>
+          <a href="#speech" aria-describedby="speech-credits">Speech</a>
+          <a href="#sound" aria-describedby="sound-credits">Sound</a>
+          <a href="#music" aria-describedby="music-credits">Music</a>
         </nav>
+      </div>
+      <div class="credits" role="group" aria-label="Data pipeline contributors">
+        <div id="speech-credits"><strong class="sr-only">Speech data pipeline contributors</strong><span>Hao Liang</span><span>Xu Shen</span><span>Siyu Chen</span><span>Wenhao Li</span><span>Enze Zhao</span></div>
+        <div id="sound-credits"><strong class="sr-only">Sound data pipeline contributors</strong><span>Shangyue Jia</span><span>Enze Zhao</span><span>Lijian Yang</span></div>
+        <div id="music-credits"><strong class="sr-only">Music data pipeline contributors</strong><span>Shiyu Lou</span><span>Jingru Ma</span></div>
       </div>
       <p class="guide">Tap a highlight to listen. A full-width highlight means the edit spans the clip. Drag to seek.</p>
       <section class="modality" id="speech" aria-labelledby="heading-speech">

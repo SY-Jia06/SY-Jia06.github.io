@@ -103,8 +103,8 @@ h1 { font: italic 900 clamp(4rem,7.3vw,6.7rem)/1.03 "Helvetica Neue", Helvetica,
 }
 .demos { padding-block: 1.4rem 2.6rem; }
 .demo-intro { position: sticky; top: 0; z-index: 2; padding-block: .6rem; background: var(--background); display: flex; justify-content: center; align-items: center; }
-.demo-intro h2 { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
-.categories { width: min(100%, 35rem); border-radius: 3rem; padding: .3rem; background: #192b3c; border: 1px solid #2a4256; flex-wrap: nowrap; }
+.demo-intro h2, .sr-only { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+.categories { width: min(100%, 51rem); border-radius: 3rem; padding: .3rem; background: #192b3c; border: 1px solid #2a4256; flex-wrap: nowrap; }
 .categories a { flex: 1; text-align: center; border-radius: 2rem; padding: .61rem .25rem; text-decoration: none; font-size: clamp(1rem,2vw,1.27rem); letter-spacing: -.015em; font-weight: 650; color: #c4d2df; }
 .categories a[aria-current] { background: var(--mint); color: #082b2a; }
 .categories a:hover:not([aria-current]) { background: #263d51; }
@@ -204,4 +204,30 @@ h4 { margin: .24rem 0 .36rem; font-size: clamp(1.18rem,1.65vw,1.42rem); letter-s
 @media (max-width: 410px) {
   .runner-up small { font-size: .755rem; }
   .award-place { font-size: 4.15rem; }
+}
+
+.credits {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  width: min(100%, 51rem);
+  margin: .08rem auto 1.05rem;
+  padding-inline: calc(.3rem + 1px);
+  text-align: center;
+}
+.credits > div {
+  display: flex;
+  align-content: flex-start;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .16rem .8rem;
+  padding-inline: .38rem;
+  color: #c5d5e3;
+  font-size: .91rem;
+  line-height: 1.45;
+}
+.credits span { white-space: nowrap; }
+.credits > div + div { border-left: 1px solid var(--line); }
+@media (max-width: 710px) {
+  .credits { margin: 0 auto .84rem; }
+  .credits > div { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; align-content: center; flex-wrap: nowrap; font-size: clamp(.73rem,3.3vw,.9rem); gap: .1rem; padding-inline: 0; }
 }
